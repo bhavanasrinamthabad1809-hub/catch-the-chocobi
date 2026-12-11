@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b36onu3h4t2mh"]
+
+[ext_resource type="PackedScene" uid="uid://b36onu3h4t2mh" path="res://items/cap.tscn" id="1_0wysw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qxiut"]
+radius = 74.953316
+
+[node name="cap" unique_id=717750227 instance=ExtResource("1_0wysw")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1073932766]
+position = Vector2(674.875, 260)
+scale = Vector2(0.35650003, 0.28799996)
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1114155658]
+position = Vector2(676, 259)
+shape = SubResource("CircleShape2D_qxiut")

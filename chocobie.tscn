@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://h3oumlewyqou"]
+
+[ext_resource type="Texture2D" uid="uid://dusg7n88bi8e4" path="res://chocopie.png" id="1_xn5an"]
+
+[sub_resource type="GDScript" id="GDScript_bxnj1"]
+resource_name = "choco"
+script/source = "extends Area2D
+
+signal collected
+
+func _ready():
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body):
+	if body.is_in_group(\"player\"):
+		collected.emit()   
+		queue_free()       
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ibg8"]
+size = Vector2(83, 125)
+
+[node name="chocobie" type="Area2D" unique_id=1535352739]
+script = SubResource("GDScript_bxnj1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=554615064]
+position = Vector2(329, 226)
+scale = Vector2(0.30299994, 0.33599994)
+texture = ExtResource("1_xn5an")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=611125450]
+position = Vector2(327, 223)
+shape = SubResource("RectangleShape2D_7ibg8")

@@ -2,13 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://bk26w8a4cx8di" path="res://background.jpg" id="1_cdowr"]
 [ext_resource type="Texture2D" uid="uid://cax4tkqy5ohvf" path="res://shichan3.png" id="2_7ibg8"]
+[ext_resource type="PackedScene" uid="uid://uwaxbc87c8yy" path="res://items/chocopie.tscn" id="3_7ibg8"]
+[ext_resource type="Texture2D" uid="uid://b72uy62uj1c2u" path="res://bro.png" id="4_iplrv"]
 
 [sub_resource type="GDScript" id="GDScript_hx3la"]
 script/source = "extends CharacterBody2D
 
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -800.0
+const JUMP_VELOCITY = -700.0
 
 
 func _physics_process(delta: float) -> void:
@@ -31,44 +33,37 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 "
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hx3la"]
-size = Vector2(159.5, 285)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ox4o7"]
-size = Vector2(3962, 71.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6f7k4"]
+size = Vector2(199, 303)
 
 [node name="idk" type="Node2D" unique_id=1897113565]
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=137390815]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2108154299]
 texture_filter = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -219.0
-offset_top = -352.0
-offset_right = 3747.0
-offset_bottom = 791.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 1152.0
+offset_bottom = 648.0
 texture = ExtResource("1_cdowr")
+metadata/_edit_use_anchors_ = true
 
 [node name="shinchan" type="CharacterBody2D" parent="." unique_id=27454752]
 script = SubResource("GDScript_hx3la")
 
 [node name="Sprite2D" type="Sprite2D" parent="shinchan" unique_id=1510430721]
-position = Vector2(-87.00001, 504.43747)
-scale = Vector2(0.2628571, 0.47875008)
+position = Vector2(4810, -911)
+scale = Vector2(1.2657143, 1.7022322)
 texture = ExtResource("2_7ibg8")
 
-[node name="Camera2D" type="Camera2D" parent="shinchan" unique_id=1931358009]
-position = Vector2(-80, 473)
+[node name="chocopie" parent="." unique_id=1315006707 instance=ExtResource("3_7ibg8")]
+position = Vector2(-2736, -751)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="shinchan" unique_id=574515959]
-position = Vector2(-86, 511)
-shape = SubResource("RectangleShape2D_hx3la")
+[node name="spinach" type="Area2D" parent="." unique_id=636234218]
+position = Vector2(1840, 458)
 
-[node name="ground" type="StaticBody2D" parent="." unique_id=646005558]
+[node name="Sprite2D" type="Sprite2D" parent="spinach" unique_id=1907619387]
+position = Vector2(-3803.9995, -786.00006)
+scale = Vector2(0.49049997, 0.658)
+texture = ExtResource("4_iplrv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ground" unique_id=2126277418]
-position = Vector2(1761, 742.75)
-shape = SubResource("RectangleShape2D_ox4o7")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spinach" unique_id=96666432]
+position = Vector2(-3765, -741)
+shape = SubResource("RectangleShape2D_6f7k4")

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ckvyt07lmvfyu"]
+
+[ext_resource type="Texture2D" uid="uid://bk26w8a4cx8di" path="res://background.jpg" id="1_cdowr"]
+[ext_resource type="Texture2D" uid="uid://cax4tkqy5ohvf" path="res://shichan3.png" id="2_7ibg8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hx3la"]
+size = Vector2(117, 153)
+
+[node name="idk" type="Node2D" unique_id=1897113565]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=137390815]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -418.0
+offset_top = -207.0
+offset_right = 904.0
+offset_bottom = 207.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cdowr")
+
+[node name="shinchan" type="CharacterBody2D" parent="." unique_id=27454752]
+
+[node name="Sprite2D" type="Sprite2D" parent="shinchan" unique_id=1510430721]
+position = Vector2(-350, 62)
+scale = Vector2(0.16857143, 0.24357148)
+texture = ExtResource("2_7ibg8")
+
+[node name="Camera2D" type="Camera2D" parent="shinchan" unique_id=1931358009]
+position = Vector2(-351, 42)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shinchan" unique_id=574515959]
+position = Vector2(-342.5, 62.5)
+shape = SubResource("RectangleShape2D_hx3la")

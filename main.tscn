@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b4kyw0su6fn7l"]
+
+[ext_resource type="Script" uid="uid://c04038vk4ydtt" path="res://intro.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cksttnd12y5xr" path="res://shinchan2.png" id="2_h2yge"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hx3la"]
+
+[node name="main" type="Node2D" unique_id=413159106]
+
+[node name="intro" type="Control" parent="." unique_id=570957071]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="intro" unique_id=557385425]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -7.95
+anchor_top = -4.8
+anchor_right = 11.125
+anchor_bottom = 6.325
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.7254902, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="intro" unique_id=441880609]
+position = Vector2(295, 66)
+scale = Vector2(0.70600003, 0.68614286)
+texture = ExtResource("2_h2yge")
+
+[node name="Label" type="Label" parent="intro" unique_id=1653807205]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.85700005
+offset_left = -252.0
+offset_top = -86.72
+offset_right = 231.0
+offset_bottom = 19.0
+label_settings = SubResource("LabelSettings_hx3la")
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="intro" unique_id=364381138]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 4.475
+anchor_top = -2.0
+anchor_right = 10.175
+anchor_bottom = 0.875
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true

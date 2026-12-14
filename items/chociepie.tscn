@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cev3lujf8evw3"]
+
+[ext_resource type="Script" uid="uid://dxnto68v3gyq2" path="res://chociepie.gd" id="1_158vw"]
+[ext_resource type="Texture2D" uid="uid://dusg7n88bi8e4" path="res://chocopie.png" id="2_qbgyr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jktm"]
+size = Vector2(42, 111)
+
+[node name="chociepie" type="Area2D" unique_id=686209737]
+script = ExtResource("1_158vw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=94500825]
+position = Vector2(467.99997, 496.00003)
+scale = Vector2(0.18400002, 0.31600007)
+texture = ExtResource("2_qbgyr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1864760665]
+position = Vector2(464, 488)
+shape = SubResource("RectangleShape2D_7jktm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -27,4 +27,6 @@ I hope you like it! It feels so nostalgic to be able to make a game with my chil
 
 ## try the game here
 
+<img width="1161" height="675" alt="image" src="https://github.com/user-attachments/assets/2ced94b2-7010-492b-a5db-021ab2d4d6f3" />
+
 https://bhavanasri.itch.io/chocopie

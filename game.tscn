@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cev3lujf8evw3" path="res://items/chociepie.tscn" id="4_ryrav"]
 [ext_resource type="Script" uid="uid://d01t1ck8l5dbu" path="res://brocolli.gd" id="5_eow3j"]
 [ext_resource type="Texture2D" uid="uid://h1vit2lv85nm" path="res://yeah.png" id="6_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://clwvw5xi5q88m" path="res://capsium.png" id="7_eow3j"]
+[ext_resource type="Script" uid="uid://dppcagyavdx14" path="res://caps.gd" id="7_j5wjh"]
 
 [sub_resource type="GDScript" id="GDScript_feb5d"]
 script/source = "extends CharacterBody2D
@@ -329,7 +331,10 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_e2o6t")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hx3la"]
-radius = 90.75792
+radius = 69.63476
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ox4o7"]
+radius = 57.245087
 
 [node name="game" type="Node2D" unique_id=2066839927]
 
@@ -339,10 +344,10 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -10.0
-offset_top = -6.0
-offset_right = 3849.0
-offset_bottom = 641.0
+offset_left = -5.0
+offset_top = -3.0
+offset_right = 3854.0
+offset_bottom = 644.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_80nbo")
@@ -369,20 +374,52 @@ tile_map_data = PackedByteArray("AAAAAP//AAAMAAgAAAABAP//AAANAAgAAAACAP//AAAOAAg
 tile_set = SubResource("TileSet_ox4o7")
 
 [node name="chociepie" parent="." unique_id=686209737 instance=ExtResource("4_ryrav")]
+position = Vector2(19, 5)
+
+[node name="chociepie6" parent="." unique_id=164531003 instance=ExtResource("4_ryrav")]
+position = Vector2(19, 5)
+
+[node name="chociepie3" parent="." unique_id=315769874 instance=ExtResource("4_ryrav")]
+position = Vector2(1642, 22)
+
+[node name="chociepie4" parent="." unique_id=1000603400 instance=ExtResource("4_ryrav")]
+position = Vector2(1343, -24)
+
+[node name="chociepie5" parent="." unique_id=1848569881 instance=ExtResource("4_ryrav")]
+position = Vector2(311, 63)
 
 [node name="chociepie2" parent="." unique_id=290949842 instance=ExtResource("4_ryrav")]
-position = Vector2(448, -313)
+position = Vector2(215, 56)
 
 [node name="Broccoli" type="Area2D" parent="." unique_id=792375378]
 script = ExtResource("5_eow3j")
 
 [node name="Sprite2D" type="Sprite2D" parent="Broccoli" unique_id=1559998255]
-position = Vector2(1211, 307)
-scale = Vector2(0.8342391, 0.7853261)
+position = Vector2(1205, 315)
+scale = Vector2(0.7038044, 0.60190225)
 texture = ExtResource("6_j5wjh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Broccoli" unique_id=1149578028]
-position = Vector2(1210, 278)
+position = Vector2(1206, 290)
 shape = SubResource("CircleShape2D_hx3la")
 
+[node name="caps" type="Area2D" parent="." unique_id=1026523866]
+position = Vector2(1039, 121)
+script = ExtResource("7_j5wjh")
+
+[node name="Sprite2D" type="Sprite2D" parent="caps" unique_id=1312518684]
+position = Vector2(627, 382.00003)
+scale = Vector2(0.25549993, 0.16)
+texture = ExtResource("7_eow3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="caps" unique_id=202422477]
+position = Vector2(622, 373)
+shape = SubResource("CircleShape2D_ox4o7")
+
+[connection signal="body_entered" from="chociepie" to="caps" method="_on_chociepie_body_entered"]
+[connection signal="body_entered" from="chociepie6" to="caps" method="_on_chociepie_body_entered"]
+[connection signal="body_entered" from="chociepie3" to="caps" method="_on_chociepie_body_entered"]
+[connection signal="body_entered" from="chociepie4" to="caps" method="_on_chociepie_body_entered"]
+[connection signal="body_entered" from="chociepie5" to="caps" method="_on_chociepie_body_entered"]
 [connection signal="body_entered" from="Broccoli" to="Broccoli" method="_on_body_entered"]
+[connection signal="body_entered" from="caps" to="caps" method="_on_body_entered"]

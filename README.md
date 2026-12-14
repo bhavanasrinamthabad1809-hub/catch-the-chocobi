@@ -25,3 +25,6 @@ Also, at one point my whole game file got deleted  Just one random click while I
 ## Last thing
 I hope you like it! It feels so nostalgic to be able to make a game with my childhood character 
 
+## try the game here
+
+https://bhavanasri.itch.io/chocopie

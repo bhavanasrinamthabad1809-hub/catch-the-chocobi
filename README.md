@@ -15,6 +15,7 @@ So in this game, you only collect the **Chocobis**. If you touch the **broccoli*
 - Jump: Space + Left arrow or Space + Right arrow
 - Get to the end without touching anything bad
 - Once you finish the game, press Space to restart and play again
+- you have to collect chocopies and jump over veggies , if you touch veggies you are out , you will restart again hahaha 
 
 ## What I learned
 This was my first time making a restart mechanic. I had never worked on anything like that before, so it was new for me.

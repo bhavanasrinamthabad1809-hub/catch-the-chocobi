@@ -5,10 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://cfjptmlybh6du" path="res://Terrain (16x16).png" id="2_e2o6t"]
 [ext_resource type="Texture2D" uid="uid://bwkv66bqfg48m" path="res://download (60).png" id="2_feb5d"]
 [ext_resource type="PackedScene" uid="uid://cev3lujf8evw3" path="res://items/chociepie.tscn" id="4_ryrav"]
-[ext_resource type="Script" uid="uid://d01t1ck8l5dbu" path="res://brocolli.gd" id="5_eow3j"]
-[ext_resource type="Texture2D" uid="uid://h1vit2lv85nm" path="res://yeah.png" id="6_j5wjh"]
-[ext_resource type="Texture2D" uid="uid://clwvw5xi5q88m" path="res://capsium.png" id="7_eow3j"]
-[ext_resource type="Script" uid="uid://dppcagyavdx14" path="res://caps.gd" id="7_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://txs78dmx88ht" path="res://items/broccoli.tscn" id="6_eow3j"]
+[ext_resource type="PackedScene" uid="uid://c50nrj7m3fia4" path="res://items/caps.tscn" id="7_j5wjh"]
 
 [sub_resource type="GDScript" id="GDScript_feb5d"]
 script/source = "extends CharacterBody2D
@@ -39,7 +37,7 @@ func _physics_process(delta: float) -> void:
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hx3la"]
-size = Vector2(47, 121)
+size = Vector2(48, 127.5)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("2_e2o6t")
@@ -331,12 +329,6 @@ texture = ExtResource("2_e2o6t")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_e2o6t")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hve3p"]
-size = Vector2(61, 48.75)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vef74"]
-size = Vector2(63, 40.5)
-
 [node name="game" type="Node2D" unique_id=2066839927]
 script = ExtResource("1_vef74")
 
@@ -358,16 +350,16 @@ texture = ExtResource("1_80nbo")
 script = SubResource("GDScript_feb5d")
 
 [node name="Sprite2D" type="Sprite2D" parent="shinchan" unique_id=1133982236]
-position = Vector2(75.00001, 490)
+position = Vector2(43.000004, 475)
 scale = Vector2(0.1277174, 0.23369566)
 texture = ExtResource("2_feb5d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="shinchan" unique_id=164570280]
-position = Vector2(75.5, 478.5)
+position = Vector2(42, 461.25)
 shape = SubResource("RectangleShape2D_hx3la")
 
 [node name="Camera2D" type="Camera2D" parent="shinchan" unique_id=1169289168]
-position = Vector2(82, 453)
+position = Vector2(51, 437)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1622590229]
 texture_filter = 1
@@ -377,44 +369,85 @@ tile_set = SubResource("TileSet_ox4o7")
 
 [node name="chociepie" parent="." unique_id=686209737 instance=ExtResource("4_ryrav")]
 texture_filter = 1
-position = Vector2(-170, 237)
+position = Vector2(1963, 261)
 
 [node name="chociepie3" parent="." unique_id=315769874 instance=ExtResource("4_ryrav")]
 position = Vector2(1388, 257)
 
-[node name="Broccoli" type="Area2D" parent="." unique_id=792375378]
+[node name="Broccoli" parent="." unique_id=1063654460 instance=ExtResource("6_eow3j")]
 position = Vector2(10, 0)
-script = ExtResource("5_eow3j")
 
-[node name="Sprite2D" type="Sprite2D" parent="Broccoli" unique_id=1559998255]
-position = Vector2(909.00006, 238.00002)
-scale = Vector2(0.34307045, 0.26460603)
-texture = ExtResource("6_j5wjh")
+[node name="Broccoli5" parent="." unique_id=411662919 instance=ExtResource("6_eow3j")]
+position = Vector2(-337, 226)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Broccoli" unique_id=1149578028]
-position = Vector2(910, 230)
-shape = SubResource("RectangleShape2D_hve3p")
-
-[node name="caps" type="Area2D" parent="." unique_id=1026523866]
+[node name="caps" parent="." unique_id=227955809 instance=ExtResource("7_j5wjh")]
 position = Vector2(1039, 121)
-script = ExtResource("7_j5wjh")
-
-[node name="Sprite2D" type="Sprite2D" parent="caps" unique_id=1312518684]
-position = Vector2(620.99994, 404.00003)
-scale = Vector2(0.14587514, 0.081)
-texture = ExtResource("7_eow3j")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="caps" unique_id=202422477]
-position = Vector2(619.5, 401.25)
-shape = SubResource("RectangleShape2D_vef74")
-
-[node name="chociepie2" parent="." unique_id=1657845232 instance=ExtResource("4_ryrav")]
-position = Vector2(107, 236)
 
 [node name="chociepie4" parent="." unique_id=717884757 instance=ExtResource("4_ryrav")]
-position = Vector2(1644, 98)
+position = Vector2(1525, 102)
 
-[connection signal="body_entered" from="chociepie" to="caps" method="_on_chociepie_body_entered"]
-[connection signal="body_entered" from="chociepie3" to="caps" method="_on_chociepie_body_entered"]
-[connection signal="body_entered" from="Broccoli" to="Broccoli" method="_on_body_entered"]
-[connection signal="body_entered" from="caps" to="caps" method="_on_body_entered"]
+[node name="Broccoli2" parent="." unique_id=1283519143 instance=ExtResource("6_eow3j")]
+position = Vector2(-17, 192)
+
+[node name="caps2" parent="." unique_id=130314493 instance=ExtResource("7_j5wjh")]
+position = Vector2(-333, 56)
+
+[node name="chociepie6" parent="." unique_id=1904285531 instance=ExtResource("4_ryrav")]
+position = Vector2(636, 106)
+
+[node name="caps3" parent="." unique_id=1661201826 instance=ExtResource("7_j5wjh")]
+position = Vector2(639, -75)
+
+[node name="caps4" parent="." unique_id=1335524124 instance=ExtResource("7_j5wjh")]
+position = Vector2(1498, -70)
+
+[node name="chociepie7" parent="." unique_id=1863109526 instance=ExtResource("4_ryrav")]
+position = Vector2(1031, 207)
+
+[node name="chociepie8" parent="." unique_id=1298999328 instance=ExtResource("4_ryrav")]
+position = Vector2(1867, -24)
+
+[node name="chociepie9" parent="." unique_id=77489716 instance=ExtResource("4_ryrav")]
+position = Vector2(2167, 268)
+
+[node name="chociepie16" parent="." unique_id=363450743 instance=ExtResource("4_ryrav")]
+position = Vector2(-372, 301)
+
+[node name="chociepie19" parent="." unique_id=1016234460 instance=ExtResource("4_ryrav")]
+position = Vector2(13, 300)
+
+[node name="chociepie18" parent="." unique_id=340509475 instance=ExtResource("4_ryrav")]
+position = Vector2(238, 108)
+
+[node name="chociepie17" parent="." unique_id=434092265 instance=ExtResource("4_ryrav")]
+position = Vector2(325, 14)
+
+[node name="chociepie15" parent="." unique_id=483783416 instance=ExtResource("4_ryrav")]
+position = Vector2(3003, 168)
+
+[node name="caps5" parent="." unique_id=449503564 instance=ExtResource("7_j5wjh")]
+position = Vector2(1905, 90)
+
+[node name="Broccoli3" parent="." unique_id=1827613098 instance=ExtResource("6_eow3j")]
+position = Vector2(1431, 253)
+
+[node name="chociepie10" parent="." unique_id=1873681562 instance=ExtResource("4_ryrav")]
+position = Vector2(2335, 133)
+
+[node name="chociepie13" parent="." unique_id=1421325734 instance=ExtResource("4_ryrav")]
+position = Vector2(2502, 9)
+
+[node name="chociepie14" parent="." unique_id=1814935389 instance=ExtResource("4_ryrav")]
+position = Vector2(2502, 9)
+
+[node name="Broccoli4" parent="." unique_id=1070121848 instance=ExtResource("6_eow3j")]
+position = Vector2(2154, 0)
+
+[node name="chociepie11" parent="." unique_id=968856126 instance=ExtResource("4_ryrav")]
+position = Vector2(2744, 171)
+
+[node name="caps6" parent="." unique_id=577816845 instance=ExtResource("7_j5wjh")]
+position = Vector2(2700, -7)
+
+[node name="chociepie12" parent="." unique_id=478671683 instance=ExtResource("4_ryrav")]
+position = Vector2(3152, 12)

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://txs78dmx88ht"]
+
+[ext_resource type="Script" uid="uid://d01t1ck8l5dbu" path="res://brocolli.gd" id="1_q5rws"]
+[ext_resource type="Texture2D" uid="uid://h1vit2lv85nm" path="res://yeah.png" id="2_1ycnn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hve3p"]
+size = Vector2(61, 48.75)
+
+[node name="Broccoli" type="Area2D" unique_id=1063654460]
+script = ExtResource("1_q5rws")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1225431866]
+position = Vector2(909.00006, 238.00002)
+scale = Vector2(0.34307045, 0.26460603)
+texture = ExtResource("2_1ycnn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2100306680]
+position = Vector2(910, 230)
+shape = SubResource("RectangleShape2D_hve3p")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

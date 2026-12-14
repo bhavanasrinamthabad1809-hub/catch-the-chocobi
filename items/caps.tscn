@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c50nrj7m3fia4"]
+
+[ext_resource type="Script" uid="uid://dppcagyavdx14" path="res://caps.gd" id="1_is74p"]
+[ext_resource type="Texture2D" uid="uid://clwvw5xi5q88m" path="res://capsium.png" id="2_sf1kx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vef74"]
+size = Vector2(63, 40.5)
+
+[node name="caps" type="Area2D" unique_id=227955809]
+script = ExtResource("1_is74p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1183864779]
+position = Vector2(620.99994, 404.00003)
+scale = Vector2(0.14587514, 0.081)
+texture = ExtResource("2_sf1kx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=592457588]
+position = Vector2(619.5, 401.25)
+shape = SubResource("RectangleShape2D_vef74")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

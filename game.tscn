@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c50nrj7m3fia4" path="res://items/caps.tscn" id="7_j5wjh"]
 [ext_resource type="Script" uid="uid://cg6fgo5e3p4e5" path="res://flag.gd" id="8_vef74"]
 [ext_resource type="Texture2D" uid="uid://c2luwypudolh5" path="res://trophy.png" id="9_hve3p"]
+[ext_resource type="AudioStream" uid="uid://bxp7ein55bmc" path="res://shinchan.mp3" id="10_hve3p"]
 
 [sub_resource type="GDScript" id="GDScript_feb5d"]
 script/source = "extends CharacterBody2D
@@ -486,3 +487,7 @@ texture = ExtResource("9_hve3p")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="flag" unique_id=1555076111]
 position = Vector2(3773, 137)
 shape = SubResource("RectangleShape2D_ox4o7")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1534483667]
+stream = ExtResource("10_hve3p")
+autoplay = true
